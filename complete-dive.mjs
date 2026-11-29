@@ -245,5 +245,8 @@ async function main() {
     console.log(`已删除草稿：${draftPath}`);
   }
 }
-
-main().catch(err => { console.error(err); process.exit(1); });
+main().catch(err => {
+  console.error(err);
+  console.log(`::error::${String((err && err.message) || err).split('\n')[0]}`);
+  process.exit(1);
+});
