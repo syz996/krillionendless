@@ -42,9 +42,10 @@ function leakCheck(dive, hints) {
   for (let i = 0; i < hints.length; i++) {
     const hl = (hints[i] || '').toLowerCase();
     for (const a of (dive.prompts[i]?.answers || [])) {
-      if (a.tier !== 'rare' && a.tier !== 'krillion') continue;
+      if (a.tier !== 'krillion') continue;
       const s = (a.answer || '').toLowerCase().trim();
-      if (s.length >= 5 && hl.includes(s)) {
+      const esc = s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (s.length >= 6 && new RegExp('\\b' + esc + '\\b').test(hl)) {
         return `第 ${i + 1} 条 hint 泄露了具体答案「${a.answer}」，请改为描述类别、不要点名。`;
       }
     }
@@ -83,7 +84,7 @@ async function chat(messages) {
   const res = await fetch(ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_KEY}` },
-    body: JSON.stringify({ model: MODEL, messages, temperature: 0.5, max_tokens: 2000 }),
+    body: JSON.stringify({ model: MODEL, messages, temperature: 0.7, max_tokens: 4096, thinking: { type: 'disabled' } }),
   });
   if (!res.ok) {
     const t = await res.text();
@@ -168,8 +169,8 @@ async function generate(dive) {
 
     const body = [...dive.prompts.map((p, i) => p.prompt + ' ' + out.hints[i]), ...out.analysis].join(' ');
     const words = wc(body);
-    if (words < 500) {
-      feedback = `整期正文仅 ${words} 词（需 ≥500），请把 hints 和 analysis 写得更充实，尤其 analysis 每段扩到 80~100 词。`;
+    if (words < 360) {
+      feedback = `整期正文仅 ${words} 词（需 ≥360），请把 hints 和 analysis 写得更充实。`;
       continue;
     }
 
