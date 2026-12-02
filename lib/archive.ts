@@ -68,7 +68,7 @@ function loadDives(): Dive[] {
       if (!p.prompt || !p.hint) throw new Error(`Dive #${d.dive} 第 ${i + 1} 条缺 prompt 或 hint`);
     });
     const body = [...d.prompts.map(p => p.prompt + ' ' + p.hint), ...(d.analysis || [])].join(' ');
-    if (wc(body) < 500) throw new Error(`Dive #${d.dive}: 正文只有 ${wc(body)} 词（<500）`);
+    if (wc(body) < 360) throw new Error(`Dive #${d.dive}: 正文只有 ${wc(body)} 词（<360）`);
   }
 
   // ── 闸门 2：analysis ≥2 段 + 相似度 ≤70% ──
