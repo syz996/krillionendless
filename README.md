@@ -37,4 +37,3 @@ Worker config lives in `wrangler.jsonc` (name `krillion-home-mvp`).
 - Metadata currently sets `robots: noindex` to avoid indexing a prototype with incomplete data and pages. Change only after the content is launch-ready.
 - Review trademark and copyright considerations and choose a distinct brand/domain before launch. A disclaimer alone does not guarantee that a name or design is safe to use.
 - The reserved ad slots are visual placeholders, not active ad code.
-- <!-- deploy -->
