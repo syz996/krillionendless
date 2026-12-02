@@ -90,7 +90,7 @@ function loadDives(): Dive[] {
   }
   for (let i = 1; i < dives.length; i++) {
     const gap = (new Date(dives[i].date).getTime() - new Date(dives[i - 1].date).getTime()) / 86400000;
-    if (gap !== 1) throw new Error(`Dive #${dives[i - 1].dive} 与 #${dives[i].dive} 日期差 ${gap} 天，应为 1 天`);
+    if (gap < 1 || gap > 3) throw new Error(`Dive #${dives[i - 1].dive} 与 #${dives[i].dive} 日期差 ${gap} 天，应在 1~3 天之间`);
   }
 
   return dives;
