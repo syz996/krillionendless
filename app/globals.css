@@ -406,3 +406,5 @@ html{scroll-padding-top:88px}
   .row-actions .pass-btn,.row-actions .hint-reveal{width:100%}
   .row-actions .hint-reveal summary{text-align:center}
 }
+.stage .ladder-head{display:flex;justify-content:space-between;align-items:baseline;width:100%;max-width:900px;margin:24px auto 0;font-size:10px;letter-spacing:.16em;color:#7ba8bb;font-weight:800}
+.stage .ladder-head em{font-style:normal;font-size:10px;color:#6f9db0;letter-spacing:0;font-weight:700}
