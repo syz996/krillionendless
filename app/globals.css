@@ -300,3 +300,26 @@ html{scroll-padding-top:88px}
 .stage__fish,.stage__jelly,.stage__turtle,.stage__school{pointer-events:none}
 .stage__turtle{top:74%}
 .stage__fish--b{top:60%}
+/* ===== 游戏页重排 批次1 ===== */
+
+/* 六档分值横排：提上来、加大、当前档高亮交给组件加 class */
+.stage .tiers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0 0;
+  font-size:12px;list-style:none;padding:0}
+.stage .tiers li{padding:10px 8px;border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  color:#cfe4f2;background:rgba(255,255,255,.04);text-align:left;line-height:1.4}
+.stage .tiers li b{display:block;font-size:15px;color:#eaf7ff}
+.stage .tiers li.is-now{border-color:#ffd166;background:rgba(255,209,102,.12);
+  box-shadow:0 0 0 1px rgba(255,209,102,.4)}
+@media(max-width:760px){.stage .tiers{grid-template-columns:repeat(3,1fr)}}
+
+/* Skip 按钮：实心红描边，和 Dive 区分开 */
+.stage .pass-btn{margin-top:12px;padding:11px 18px;border-radius:10px;border:1px solid rgba(255,140,160,.5);
+  background:rgba(255,77,109,.1);color:#ffb3c0;font-size:13px;font-weight:700;text-decoration:none}
+.stage .pass-btn:hover{background:rgba(255,77,109,.2);color:#fff}
+
+/* 输入行 + 计时环横向排 */
+.stage .game-row{display:flex;align-items:center;gap:12px}
+.stage .game-row .timer{flex:0 0 auto;width:64px;height:64px;border-radius:50%;
+  display:grid;place-items:center;font-size:22px;font-weight:800;
+  border:2px solid rgba(40,217,200,.55);color:#7ff0e2;background:rgba(5,30,45,.6)}
+.stage .game-row input{flex:1 1 auto;min-width:0}
