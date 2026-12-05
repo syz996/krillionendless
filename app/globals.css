@@ -247,3 +247,38 @@ main>h1{margin-top:12px}
 }
 .stage__fish{left:0;width:100%}
 .stage__turtle{width:100%}
+/* ===== UI 修复批次1 2026-12-05 ===== */
+
+/* UI-01 锚点被吸顶导航压住 */
+html{scroll-padding-top:88px}
+@media(max-width:600px){html{scroll-padding-top:120px}}
+:target{scroll-margin-top:88px}
+
+/* UI-04 舞台内容撑满，HUD 不再被裁 */
+.stage__panel{width:100%}
+.stage .game-top{width:100%;gap:8px;flex-wrap:wrap;justify-content:center}
+@media(max-width:600px){
+  .stage__jelly--a{left:60%}
+  .stage__ruler{right:18px;opacity:.7}
+}
+
+/* UI-06 触控热区撑到 44px */
+.pass-btn{min-height:44px;padding:12px 10px;display:inline-flex;align-items:center}
+.hint-reveal summary{min-height:44px;display:flex;align-items:center}
+
+/* UI-09 占位符与提示文字提亮 */
+.stage input::placeholder{color:#a8c4d8;opacity:1}
+.notice{color:#ffc9bd}
+
+/* UI-05 / UI-10 结算按钮等宽，复制后不再横移 */
+.results-state .btn{min-width:200px}
+@media(max-width:600px){
+  .results-state .intro-actions{flex-direction:column;align-items:stretch}
+  .results-state .btn{width:100%;max-width:100%}
+}
+
+/* UI-13 减少动效全覆盖 */
+@media(prefers-reduced-motion:reduce){
+  .stage,.stage *,.diver__swim,.diver__leg,.stage__bub,.stage__fish,.fish__tail,
+  .stage__motes i,.stage__ray,.stage__surface{animation:none!important;transition:none!important}
+}
