@@ -257,7 +257,7 @@ export default function HomePage({ latestDive, recentDives = [], faqs = [] }: { 
           {started && currentPrompt ? <DiveStage depth={sink} total={rounds.length} shake={shake} air={air} flash={flash} outOfAir={outOfAir}>
             {/* 顶部三块：左分数、中标题与进度、右空气 */}
             <div className="hud-top">
-              <div className="hud-score">SCORE <strong>{score}</strong>{lastResult && lastResult.points > 0 ? <i>+{lastResult.points}</i> : null}</div>
+              <div className="hud-score">SCORE <strong>{score}</strong> PTS{lastResult && lastResult.points > 0 ? <i>+{lastResult.points}</i> : null}</div>
               <div className="hud-mid">
                 <span className="dive">{mode === 'replay' ? `DIVE #${latestDive?.dive} REPLAY` : 'PRACTICE DIVE'}</span>
                 <span className="hud-progress">Prompt <strong>{current + 1}</strong> / {rounds.length}</span>
@@ -269,6 +269,12 @@ export default function HomePage({ latestDive, recentDives = [], faqs = [] }: { 
             <p className="prompt">{currentPrompt.text}</p>
 
             {mode === 'practice' ? <>
+              {/* 六档分值横排（在输入框上方），当前档高亮；开局点亮第一档 */}
+              <div className="ladder-head"><span>SCORING DEPTH</span><em>how niche is your answer?</em></div>
+              <ul className="tiers">
+                {TIERS.map(tier => <li key={tier.name} className={(lastResult?.tier ?? TIERS[0].name) === tier.name ? 'is-now' : undefined}>{tier.name}<b>{tier.points}</b></li>)}
+              </ul>
+
               {/* 计时环 + 输入行并排 */}
               <form className="game-row" onSubmit={e => { e.preventDefault(); submitAnswer(); }}>
                 <div className={`timer-ring${seconds <= 7 ? ' urgent' : ''}`} aria-live="polite" aria-label={`${seconds} seconds left`}>
@@ -282,18 +288,13 @@ export default function HomePage({ latestDive, recentDives = [], faqs = [] }: { 
                 <button className="btn" type="submit">Dive <ArrowRight size={16} /></button>
               </form>
 
-              {/* 六档分值横排，当前档高亮 */}
-              <ul className="tiers">
-                {TIERS.map(tier => <li key={tier.name} className={lastResult?.tier === tier.name ? 'is-now' : undefined}>{tier.name}<b>{tier.points}</b></li>)}
-              </ul>
-
               <div className="row-actions">
                 <button className="pass-btn" type="button" onClick={passPrompt}>Skip this prompt <span>−1 AIR</span></button>
                 <details className="hint-reveal"><summary>Reveal hint</summary><div className="hint"><strong>Hint:</strong> {currentPrompt.hint}</div></details>
               </div>
 
-              {lastResult ? <p className="last-result" aria-live="polite">Last: {lastResult.accepted ? lastResult.answer : lastResult.timedOut ? 'timeout' : lastResult.passed ? 'skipped' : 'missed'} → {lastResult.tier ?? 'No Echo'} {lastResult.points > 0 ? `+${lastResult.points}` : ''}</p> : null}
-              <p className={`feedback ${feedback ? 'visible' : ''}`} aria-live="polite">{feedback || ' '}</p>
+              {lastResult ? <p className="last-result" aria-live="polite">Last: {lastResult.accepted ? lastResult.answer : lastResult.timedOut ? 'timeout' : lastResult.passed ? 'skipped' : 'missed'} → {lastResult.tier ?? 'No Echo'} {lastResult.points > 0 ? <b>+{lastResult.points}</b> : null}</p> : null}
+              {lastResult ? null : <p className={`feedback ${feedback ? 'visible' : ''}`} aria-live="polite">{feedback || ' '}</p>}
               {tierNote ? <p className="tier-note" aria-live="polite">{tierNote}</p> : null}
               <p className={`notice ${notice || missHint ? 'visible' : ''}`} aria-live="polite">{notice || ' '}{missHint ? <> <a href={`/prompts/${missHint.slug}/`}>See the full accepted list</a></> : null}</p>
               {lockedPrompt ? <div className="locked-reveal" aria-live="polite"><p>Locked — here are all {lockedPrompt.answers.length} accepted answers for “{lockedPrompt.prompt}”.</p><ul>{[...lockedPrompt.answers].sort((a, b) => b.points - a.points).map(a => <li key={a.aliases[0]}>{a.aliases[0]} · {a.points}</li>)}</ul><button className="btn ghost" type="button" onClick={() => { const locked: RoundResult = { prompt: currentPrompt.text, answer: '', accepted: false, points: 0, lockedOut: true }; setLockedPrompt(null); lockRef.current = false; moveNext(locked); }}>Continue to next prompt <ArrowRight size={16} /></button></div> : null}
