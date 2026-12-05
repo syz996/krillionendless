@@ -83,8 +83,7 @@ export default function ArchivePage() {
         <p className="meta">{count === 1 ? 'One dive' : `All ${count} dives`} · newest first</p>
 
         <p>Every Krillion dive that has run so far, newest first. Pick any date to see that dive&rsquo;s seven prompts, a hint for each one, a note on what made it hard, and {allHaveAnswers ? <>the full official answer list for every dive</> : answeredCount > 0 ? <>the full official answer list for every previous dive</> : <>its prompts and hints</>}, collapsed prompt by prompt. Or open the <a href="/">unlimited version</a> and replay it with the same 25-second timer.</p>
-
-        {count > 0 ? <p className="small-note">The newest dive publishes with its prompts and hints only — the official answer list is added the following day.</p> : null}
+        {count > 0 && !answersPublished(DIVES[DIVES.length - 1]) ? <p className="small-note">The newest dive publishes with its prompts and hints only — the official answer list is added the following day.</p> : null}
 
         <section className="groups">
           {count === 0 ? (
@@ -107,8 +106,7 @@ export default function ArchivePage() {
             {count === 0
               ? 'The archive is being prepared. Check back soon.'
               : DIVES[0] === DIVES[DIVES.length - 1]
-                ? `This archive starts at Dive #${DIVES[0].dive} (${fmtDate(DIVES[0].date)}), and a new page is added every day.`
-                : `This archive currently covers Dive #${DIVES[0].dive} (${fmtDate(DIVES[0].date)}) through Dive #${DIVES[DIVES.length - 1].dive} (${fmtDate(DIVES[DIVES.length - 1].date)}), and a new page is added every day.`}
+                ? `This archive starts at Dive #${DIVES[0].dive} (${fmtDate(DIVES[0].date)})
           </p>
         </details>
         <details>
