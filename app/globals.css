@@ -323,3 +323,19 @@ html{scroll-padding-top:88px}
   display:grid;place-items:center;font-size:22px;font-weight:800;
   border:2px solid rgba(40,217,200,.55);color:#7ff0e2;background:rgba(5,30,45,.6)}
 .stage .game-row input{flex:1 1 auto;min-width:0}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hud-score{font-size:12px;letter-spacing:.12em;color:#8fb3cc}
+.hud-score strong{font-size:20px;color:#eaf7ff;margin:0 4px}
+.hud-score i{font-style:normal;font-size:12px;color:#3ddc97}
+.hud-mid{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hud-progress{font-size:12px;color:#8fb3cc}
+.timer-ring{position:relative;flex:0 0 auto;width:56px;height:56px;display:grid;place-items:center}
+.timer-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.timer-ring circle{fill:none;stroke-width:3}
+.timer-ring .ring-bg{stroke:rgba(255,255,255,.12)}
+.timer-ring .ring-fg{stroke:#28d9c8;stroke-linecap:round;stroke-dasharray:119.4;transition:stroke-dashoffset .9s linear}
+.timer-ring span{position:relative;font-size:18px;font-weight:800;color:#7ff0e2}
+.timer-ring.urgent .ring-fg{stroke:#ff4d6d}
+.timer-ring.urgent span{color:#ffb3c0}
+.row-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.last-result{font-size:13px;color:#8fb3cc;margin:10px 0 0}
