@@ -4,7 +4,7 @@ export type Faq = { q: string; a: string };
 export function getHomeFaqs(answeredCount: number, totalDives: number): Faq[] {
   return [
     { q: "Is this the official Krillion game?", a: "No. This is an independent practice site. It is not affiliated with or endorsed by the operator of the official game." },
-    { q: "Are these official answers or rarity scores?", a: `The practice dive uses our own question bank and practice points. The archive is different — it publishes the official answer list with rarity tiers and scores, showing answers for ${answeredCount} of ${totalDives} logged dives, collapsed prompt by prompt. The latest dive shows prompts and hints only, and its answers follow the next day.` },
+    { q: "Are these official answers or rarity scores?", a: `The practice dive uses our own question bank and practice points. The archive is different — it publishes the official answer list with rarity tiers and scores, showing answers for ${answeredCount} of ${totalDives} logged dives, collapsed prompt by prompt.` },
     { q: "Why might my correct answer be rejected?", a: "This is a curated question bank, not a complete knowledge database. A factually valid answer can be missing until the bank is expanded." },
     { q: "Can I replay it?", a: "Yes. The homepage offers a randomized practice dive, plus a replay of the latest daily dive from the archive — same seven prompts and 25-second timer, with no scoring." },
     { q: "Does this site store my answers?", a: "The game checks answers in your browser and does not send them to a server." },
