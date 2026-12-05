@@ -266,7 +266,7 @@ export default function HomePage({ latestDive, recentDives = [], faqs = [] }: { 
                 <input ref={inputRef} value={answer} onChange={e => { setAnswer(e.target.value); setNotice(''); setMissHint(null); setTierNote(null); }} placeholder="Type your answer…" autoComplete="off" aria-label="Your answer" />
                 <button className="btn" type="submit">Dive <ArrowRight size={16} /></button>
               </form>
-              <p className="feedback" aria-live="polite">{feedback || ' '}</p>
+              <p className="feedback" aria-live="polite">{(feedback || ' ') + `　·　${score} pts`}</p>
               {tierNote ? <p className="tier-note" aria-live="polite">{tierNote}</p> : null}
               <p className={`notice ${notice || missHint ? 'visible' : ''}`} aria-live="polite">{notice || ' '}{missHint ? <> <a href={`/prompts/${missHint.slug}/`}>See the full accepted list</a></> : null}</p>
               <button className="pass-btn" type="button" onClick={passPrompt}>Pass · −1 air</button>
