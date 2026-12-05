@@ -56,8 +56,7 @@ export default function HomeSeo({
       <section className="content-section" id="todays-dive">
         <h2>Today&rsquo;s Krillion prompts &amp; hints — Dive #{dive.number}</h2>
         <p>
-          {dive.dateLabel} · all seven prompts with a hint each. The official answer list is added the
-          next day.
+          {dive.dateLabel} · all seven prompts with a hint each. The full official answer list is on that dive page.
         </p>
         <p>
           <Link href={dive.path}>See Dive #{dive.number} prompts &amp; hints →</Link>
