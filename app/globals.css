@@ -282,3 +282,21 @@ html{scroll-padding-top:88px}
   .stage,.stage *,.diver__swim,.diver__leg,.stage__bub,.stage__fish,.fish__tail,
   .stage__motes i,.stage__ray,.stage__surface{animation:none!important;transition:none!important}
 }
+/* ===== 玩法可见性 批次1 ===== */
+
+/* 1) 三罐空气见底：整圈脉冲红边，不只靠小格子 */
+.stage--low-air{animation:air-alarm 1.6s ease-in-out infinite}
+@keyframes air-alarm{
+  0%,100%{box-shadow:inset 0 0 90px rgba(255,77,109,.18)}
+  50%{box-shadow:inset 0 0 130px rgba(255,77,109,.42),0 0 0 2px rgba(255,77,109,.55)}
+}
+.stage--low-air .air-bar em{color:#ff4d6d;font-weight:800}
+
+/* 2) 分值条提到输入区下方，字号和对比度拉起来 */
+.stage .tiers{justify-content:center;margin:14px 0 0;font-size:12px}
+.stage .tiers li{border-color:rgba(255,255,255,.18);color:#cfe4f2;padding:5px 11px}
+
+/* 3) 装饰层不再吃点击、不再压住按钮 */
+.stage__fish,.stage__jelly,.stage__turtle,.stage__school{pointer-events:none}
+.stage__turtle{top:74%}
+.stage__fish--b{top:60%}
