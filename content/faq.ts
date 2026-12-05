@@ -9,7 +9,7 @@ export function getHomeFaqs(answeredCount: number, totalDives: number): Faq[] {
     { q: "Can I replay it?", a: "Yes. The homepage offers a randomized practice dive, plus a replay of the latest daily dive from the archive — same seven prompts and 25-second timer, with no scoring." },
     { q: "Does this site store my answers?", a: "The game checks answers in your browser and does not send them to a server." },
     { q: "Is it free?", a: "Yes — free to play. No account, no download, no paywall." },
-    { q: "When does the official daily dive reset?", a: "At midnight New York time — that is when the official board flips to a new dive. Each archive page goes up the same day; its full answer list follows the next day." },
+    { q: "When does the official daily dive reset?", a: "At midnight New York time — that is when the official board flips to a new dive. Its full answer list follows the next day." },
     { q: "Can I share my result?", a: "Yes. After a dive, copy the result line and paste it anywhere — it lists your answers and your score without spoiling the prompts." },
   ];
 }
