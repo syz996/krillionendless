@@ -106,7 +106,8 @@ export default function ArchivePage() {
             {count === 0
               ? 'The archive is being prepared. Check back soon.'
               : DIVES[0] === DIVES[DIVES.length - 1]
-                ? `This archive starts at Dive #${DIVES[0].dive} (${fmtDate(DIVES[0].date)})
+                            ? `This archive starts at Dive #${DIVES[0].dive} (${fmtDate(DIVES[0].date)}).`
+                : `This archive currently covers Dive #${DIVES[0].dive} (${fmtDate(DIVES[0].date)}) through Dive #${DIVES[DIVES.length - 1].dive} (${fmtDate(DIVES[DIVES.length - 1].date)}).`}
           </p>
         </details>
         <details>
