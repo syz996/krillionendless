@@ -1,0 +1,379 @@
+{
+  "dive": 138,
+  "date": "2026-11-30",
+  "analysis": [
+    "This episode of Krillion's Daily Trivia Game showcased a mix of general knowledge and niche trivia. The difficulty level was quite varied, with some questions having a broad answer pool and others requiring more specific knowledge. The question about bones and joints, for instance, had a massive answer pool, indicating a broad understanding of human anatomy, while the question about cosmetic procedures required knowledge of less common surgical options. The style leaned towards a balance of common and obscure information, ensuring that both generalists and trivia enthusiasts could find questions to their liking.",
+    "In terms of scoring, the distribution of points highlighted the importance of both speed and breadth of knowledge. Questions like the one about musical instrument parts were more about quick recognition, while questions like the one about countries ending in -ia required a deeper knowledge base. This structure allowed players with a wide range of trivia skills to compete effectively.",
+    "The episode had a good mix of common and rare answers. The plankton and schooler answers provided a baseline for players to build upon, while the rare and deepcut answers offered opportunities for those with extensive trivia knowledge to excel. The krillion answers, while not explicitly named, were clearly the most challenging and were indicative of the game's commitment to offering high-quality, niche trivia.",
+    "Several questions, such as those about laundry and pet supplies, were designed to be more accessible, providing a level playing field for players of varying trivia skills. However, the inclusion of questions like the one about cosmetic procedures and musical instrument parts introduced a layer of complexity that separated the casual players from the serious trivia enthusiasts. Overall, the episode was well-balanced and engaging, offering a fun challenge for trivia lovers."
+  ],
+  "prompts": [
+    {
+      "prompt": "Name a country ending in -ia",
+      "hint": "Countries ending in -ia are typically found in Europe or Africa. Look beyond the obvious ones in Asia or South America.",
+      "tiers": {
+        "deepcut": {
+          "score": 85,
+          "count": 7,
+          "sample": [
+            "Czechia",
+            "Gambia",
+            "Liberia",
+            "Mauritania"
+          ]
+        },
+        "krillion": {
+          "score": 100,
+          "count": 1,
+          "sample": [
+            "Saint Lucia"
+          ]
+        },
+        "plankton": {
+          "score": 10,
+          "count": 3,
+          "sample": [
+            "Australia",
+            "India",
+            "Russia"
+          ]
+        },
+        "rare": {
+          "score": 60,
+          "count": 17,
+          "sample": [
+            "Algeria",
+            "Cambodia",
+            "Croatia",
+            "Estonia"
+          ]
+        },
+        "schooler": {
+          "score": 30,
+          "count": 12,
+          "sample": [
+            "Albania",
+            "Armenia",
+            "Austria",
+            "Bolivia"
+          ]
+        }
+      }
+    },
+    {
+      "prompt": "Name a bone or joint in the human body",
+      "hint": "Human bones and joints are numerous, but some are less commonly known. Think about less popular skeletal parts.",
+      "tiers": {
+        "deepcut": {
+          "score": 85,
+          "count": 647,
+          "sample": [
+            "Accessory bone",
+            "Accessory bones of the skull",
+            "Accessory bones of the thorax",
+            "Accessory carpal bones"
+          ]
+        },
+        "krillion": {
+          "score": 100,
+          "count": 1,
+          "sample": [
+            "Patella cubiti"
+          ]
+        },
+        "plankton": {
+          "score": 10,
+          "count": 6,
+          "sample": [
+            "Ankle",
+            "Elbow",
+            "Femur",
+            "Knee"
+          ]
+        },
+        "rare": {
+          "score": 60,
+          "count": 79,
+          "sample": [
+            "Acromioclavicular joint",
+            "Appendicular skeleton",
+            "Atlas (C1)",
+            "Axial skeleton"
+          ]
+        },
+        "schooler": {
+          "score": 30,
+          "count": 29,
+          "sample": [
+            "Carpals",
+            "Clavicle",
+            "Coccyx",
+            "Cranium"
+          ]
+        }
+      }
+    },
+    {
+      "prompt": "Name something used to do laundry",
+      "hint": "Laundry appliances and products are widely used. Consider non-traditional items used in laundry processes.",
+      "tiers": {
+        "deepcut": {
+          "score": 85,
+          "count": 444,
+          "sample": [
+            "Acetone",
+            "Air conditioner",
+            "Airing cupboard",
+            "Alginate bag"
+          ]
+        },
+        "krillion": {
+          "score": 100,
+          "count": 1,
+          "sample": [
+            "Endod"
+          ]
+        },
+        "plankton": {
+          "score": 10,
+          "count": 3,
+          "sample": [
+            "Dryer",
+            "Laundry detergent",
+            "Washing machine"
+          ]
+        },
+        "rare": {
+          "score": 60,
+          "count": 130,
+          "sample": [
+            "Anti-static spray",
+            "Baby wipes",
+            "Bathtub",
+            "Bleach pen"
+          ]
+        },
+        "schooler": {
+          "score": 30,
+          "count": 21,
+          "sample": [
+            "Baking soda",
+            "Bleach",
+            "Bucket",
+            "Clean cloth"
+          ]
+        }
+      }
+    },
+    {
+      "prompt": "Name a supply or product meant for pets",
+      "hint": "Pet supplies can range from basic to very specific. Think about niche items for unique pets.",
+      "tiers": {
+        "deepcut": {
+          "score": 85,
+          "count": 1821,
+          "sample": [
+            "A-frame",
+            "A-frame stride regulator",
+            "Acacia gum",
+            "Acmella"
+          ]
+        },
+        "krillion": {
+          "score": 100,
+          "count": 1,
+          "sample": [
+            "Pet translator"
+          ]
+        },
+        "plankton": {
+          "score": 10,
+          "count": 8,
+          "sample": [
+            "Bowl",
+            "Cat litter",
+            "Collar",
+            "Leash"
+          ]
+        },
+        "rare": {
+          "score": 60,
+          "count": 360,
+          "sample": [
+            "Activity tracker",
+            "Agility equipment",
+            "Agility ladder",
+            "Air pump"
+          ]
+        },
+        "schooler": {
+          "score": 30,
+          "count": 46,
+          "sample": [
+            "Aquarium",
+            "Ball",
+            "Bird seed",
+            "Bone"
+          ]
+        }
+      }
+    },
+    {
+      "prompt": "Name a surgery or procedure people get for cosmetic reasons",
+      "hint": "Cosmetic surgeries vary widely. Consider less popular procedures that are still considered cosmetic.",
+      "tiers": {
+        "deepcut": {
+          "score": 85,
+          "count": 1439,
+          "sample": [
+            "3D cheekbone rotation",
+            "5-FU scar injections",
+            "8-point lift",
+            "Abbe flap"
+          ]
+        },
+        "krillion": {
+          "score": 100,
+          "count": 1,
+          "sample": [
+            "Tagliacozzi method"
+          ]
+        },
+        "plankton": {
+          "score": 10,
+          "count": 4,
+          "sample": [
+            "Botox",
+            "Breast augmentation",
+            "Liposuction",
+            "Rhinoplasty"
+          ]
+        },
+        "rare": {
+          "score": 60,
+          "count": 203,
+          "sample": [
+            "Abdominal liposuction",
+            "Acne extraction",
+            "Acne scar treatment",
+            "Arm lengthening"
+          ]
+        },
+        "schooler": {
+          "score": 30,
+          "count": 18,
+          "sample": [
+            "Belly button piercing",
+            "Braces",
+            "Brazilian butt lift",
+            "Breast reduction"
+          ]
+        }
+      }
+    },
+    {
+      "prompt": "Name a part of a musical instrument",
+      "hint": "Musical instruments have many parts, some more obscure than others. Think about less frequently mentioned components.",
+      "tiers": {
+        "deepcut": {
+          "score": 85,
+          "count": 5519,
+          "sample": [
+            "'Cello Celeste",
+            "'Cello Diapason",
+            "'Cello Violin",
+            "'Cello-Dolce"
+          ]
+        },
+        "krillion": {
+          "score": 100,
+          "count": 1,
+          "sample": [
+            "Lipstick pickup"
+          ]
+        },
+        "plankton": {
+          "score": 10,
+          "count": 2,
+          "sample": [
+            "Key",
+            "String"
+          ]
+        },
+        "rare": {
+          "score": 60,
+          "count": 220,
+          "sample": [
+            "Action",
+            "Antenna",
+            "Arpeggiator",
+            "Back"
+          ]
+        },
+        "schooler": {
+          "score": 30,
+          "count": 28,
+          "sample": [
+            "Bass drum",
+            "Bell",
+            "Body",
+            "Bow"
+          ]
+        }
+      }
+    },
+    {
+      "prompt": "Name something a weather forecast predicts",
+      "hint": "Weather forecasts cover a wide range of conditions. Think about less common weather phenomena predicted.",
+      "tiers": {
+        "deepcut": {
+          "score": 85,
+          "count": 1210,
+          "sample": [
+            "1-hour fuel moisture",
+            "10-hour fuel moisture",
+            "100-hour fuel moisture",
+            "1000-hour fuel moisture"
+          ]
+        },
+        "krillion": {
+          "score": 100,
+          "count": 1,
+          "sample": [
+            "Thunderstorm asthma"
+          ]
+        },
+        "plankton": {
+          "score": 10,
+          "count": 9,
+          "sample": [
+            "Cloud cover",
+            "Humidity",
+            "Hurricane",
+            "Rain"
+          ]
+        },
+        "rare": {
+          "score": 60,
+          "count": 191,
+          "sample": [
+            "Air pressure",
+            "Alberta clipper",
+            "Allergy index",
+            "Arctic outbreak"
+          ]
+        },
+        "schooler": {
+          "score": 30,
+          "count": 31,
+          "sample": [
+            "Air quality index",
+            "Blizzard",
+            "Chance of precipitation",
+            "Clear skies"
+          ]
+        }
+      }
+    }
+  ]
+}
