@@ -1,4 +1,4 @@
-name: unzip dives
+name: compact dives
 
 permissions:
   contents: write
@@ -9,20 +9,21 @@ on:
     branches: [master]
 
 jobs:
-  unzip:
+  compact:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decompress the nine archive dives
+      - name: Write compact summaries
         run: |
-          mkdir -p plain
           for n in 129 130 131 132 133 134 135 136 137; do
-            gunzip -c "content/dives/dive-$n.json.gz" > "plain/dive-$n.json"
+            gunzip -c "content/dives/dive-$n.json.gz" > /tmp/d.json
+            jq '{dive, date, analysis, prompts: [.prompts[] | {prompt, hint, tiers: (.answers | group_by(.tier) | map({key: .[0].tier, value: {score: .[0].score, count: length, sample: (map(.answer)[0:4])}}) | from_entries)}]}' /tmp/d.json > "plain/dive-$n.json"
+            echo "$n $(wc -c < plain/dive-$n.json) bytes"
           done
       - name: Commit
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add plain
-          git commit -m "Add plain json copies of dives 129-137" || echo "nothing to commit"
+          git commit -m "Compact dive summaries" || echo "nothing to commit"
           git push
