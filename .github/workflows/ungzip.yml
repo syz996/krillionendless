@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Write compact summaries
         run: |
-          for n in 129 130 131 132 133 134 135 136 137; do
+          for n in 129 130 131 132 133 134 135 136 137 138; do
             gunzip -c "content/dives/dive-$n.json.gz" > /tmp/d.json
             jq '{dive, date, analysis, prompts: [.prompts[] | {prompt, hint, tiers: (.answers | group_by(.tier) | map({key: .[0].tier, value: {score: .[0].score, count: length, sample: (map(.answer)[0:4])}}) | from_entries)}]}' /tmp/d.json > "plain/dive-$n.json"
             echo "$n $(wc -c < plain/dive-$n.json) bytes"
